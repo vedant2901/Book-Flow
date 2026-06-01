@@ -21,6 +21,33 @@ const UserDashboard = () => {
   const [guestName, setGuestName] = useState(user?.name || '');
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedSalon, setSelectedSalon] = useState(null);
+  const [selectedService, setSelectedService] = useState(null);
+  const salonServices = {
+  lemon: [
+    { name: "Haircut", price: "₹200" },
+    { name: "Beard Trim", price: "₹100" },
+    { name: "Hair Spa", price: "₹800" },
+    { name: "Facial", price: "₹600" }
+  ],
+
+  glow: [
+    { name: "Haircut", price: "₹250" },
+    { name: "Facial", price: "₹700" },
+    { name: "Cleanup", price: "₹500" }
+  ],
+
+  urban: [
+    { name: "Haircut", price: "₹180" },
+    { name: "Beard Trim", price: "₹120" }
+  ],
+
+  style: [
+    { name: "Haircut", price: "₹220" },
+    { name: "Hair Coloring", price: "₹1200" },
+    { name: "Hair Spa", price: "₹900" }
+  ]
+};
+const [selectedSlot, setSelectedSlot] = useState(null);
 
   const fetchDashboardData = async () => {
     try {
@@ -259,16 +286,21 @@ const UserDashboard = () => {
     </h2>
 
     <div className="grid md:grid-cols-3 gap-4">
-      <GlassCard className="p-5">
-        <h3 className="font-bold text-lg">Glow Salon</h3>
-        <p className="text-sm text-slate-500">⭐ 4.8 • 📍 0.8 km</p>
-      </GlassCard>
-
-      <GlassCard className="p-5">
-        <h3 className="font-bold text-lg">Urban Cuts</h3>
-        <p className="text-sm text-slate-500">⭐ 4.7 • 📍 1.2 km</p>
-      </GlassCard>
       <GlassCard
+  onClick={() => setSelectedSalon('glow')}
+  className="p-5 cursor-pointer hover:scale-105 transition-all"
+>
+  <h3 className="font-bold text-lg">Glow Salon</h3>
+  <p className="text-sm text-slate-500">⭐ 4.8 • 📍 0.8 km</p>
+</GlassCard>
+<GlassCard
+  onClick={() => setSelectedSalon('urban')}
+  className="p-5 cursor-pointer hover:scale-105 transition-all"
+>
+  <h3 className="font-bold text-lg">Urban Cuts</h3>
+  <p className="text-sm text-slate-500">⭐ 4.7 • 📍 1.2 km</p>
+</GlassCard>
+<GlassCard
   onClick={() => setSelectedSalon('lemon')}
   className="p-5 cursor-pointer hover:scale-105 transition-all"
 >
@@ -276,13 +308,94 @@ const UserDashboard = () => {
   <p className="text-sm text-slate-500">⭐ 4.9 • 📍 0.5 km</p>
 </GlassCard>
 
-      <GlassCard className="p-5">
-        <h3 className="font-bold text-lg">Style Studio</h3>
-        <p className="text-sm text-slate-500">⭐ 4.6 • 📍 1.5 km</p>
-      </GlassCard>
+      <GlassCard
+  onClick={() => setSelectedSalon('style')}
+  className="p-5 cursor-pointer hover:scale-105 transition-all"
+>
+  <h3 className="font-bold text-lg">Style Studio</h3>
+  <p className="text-sm text-slate-500">⭐ 4.6 • 📍 1.5 km</p>
+</GlassCard>
     </div>
   </div>
 )}
+{selectedSalon && (
+  <GlassCard className="p-6">
+    <h2 className="text-lg font-bold mb-4">
+  {selectedSalon === 'lemon' && ' Lemon Salon Services'}
+  {selectedSalon === 'glow' && ' Glow Salon Services'}
+  {selectedSalon === 'urban' && ' Urban Cuts Services'}
+  {selectedSalon === 'style' && ' Style Studio Services'}
+</h2>
+
+    <div className="grid md:grid-cols-2 gap-4">
+     {salonServices[selectedSalon]?.map((service, index) => (
+ <div
+  key={index}
+  onClick={() => setSelectedService(service)}
+  className="p-4 border rounded-xl cursor-pointer hover:scale-105 transition-all"
+>
+    <>
+  <h3 className="font-semibold">{service.name}</h3>
+  <p className="text-sm text-slate-500">{service.price}</p>
+</>
+  </div>
+))}
+    </div>
+  </GlassCard>
+)}{selectedService && (
+  <GlassCard className="p-6">
+    <h2 className="text-lg font-bold mb-4">
+      Available Slots for {selectedService.name}
+    </h2>
+
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+  {[
+    "10:00 AM - 11:00 AM",
+    "11:00 AM - 12:00 PM",
+    "12:00 PM - 01:00 PM",
+    "01:00 PM - 02:00 PM",
+    "02:00 PM - 03:00 PM",
+    "03:00 PM - 04:00 PM",
+    "04:00 PM - 05:00 PM",
+    "05:00 PM - 06:00 PM"
+  ].map((slot) => (
+    <button
+      key={slot}
+      onClick={() => setSelectedSlot(slot)}
+      className={`p-3 rounded-xl border transition-all ${
+        selectedSlot === slot
+          ? "bg-brand-purple text-white"
+          : "hover:bg-slate-100"
+      }`}
+    >
+      {slot}
+    </button>
+  ))}
+</div>
+  </GlassCard>
+)}
+
+{selectedSlot && (
+  <GlassCard className="p-6">
+    <h2 className="text-lg font-bold mb-4">
+      Booking Preview
+    </h2>
+
+    <div className="space-y-2">
+      <p><strong>Salon:</strong> {selectedSalon}</p>
+      <p><strong>Service:</strong> {selectedService?.name}</p>
+      <p><strong>Price:</strong> {selectedService?.price}</p>
+      <p><strong>Slot:</strong> {selectedSlot}</p>
+    </div>
+
+    <button
+      className="mt-4 px-5 py-3 rounded-xl bg-brand-purple text-white font-semibold"
+    >
+      Confirm Booking
+    </button>
+  </GlassCard>
+)}
+
         {/* Available Queues */}
         <div className="space-y-3">
           <h2 className="text-sm font-semibold text-slate-500 uppercase tracking-widest flex items-center gap-2">
