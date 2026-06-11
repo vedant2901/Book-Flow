@@ -8,7 +8,7 @@ import { initSocket } from './config/socket.js';
 import authRoutes from './routes/authRoutes.js';
 import queueRoutes from './routes/queueRoutes.js';
 import tokenRoutes from './routes/tokenRoutes.js';
-
+import bookingRoutes from './routes/bookingRoutes.js';
 dotenv.config();
 
 // Connect to Database
@@ -42,6 +42,7 @@ app.use('/api/', apiLimiter);
 app.use('/api/auth', authRoutes);
 app.use('/api/queues', queueRoutes);
 app.use('/api/tokens', tokenRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // Health Check
 app.get('/health', (req, res) => {
